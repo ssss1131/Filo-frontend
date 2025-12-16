@@ -9,7 +9,12 @@
       "EMAIL_OR_USERNAME": "Email or username",
       "PASSWORD": "Password",
       "LOGIN_BUTTON": "Log In",
-      "CREATE_ACCOUNT": "Create new account"
+      "CREATE_ACCOUNT": "Create new account",
+      "ERRORS": {
+        "INVALID_DATA": "Invalid data. Please check your inputs.",
+        "INVALID_CREDENTIALS": "Invalid credentials. Please try again.",
+        "UNEXPECTED_ERROR": "An unexpected error occurred. Please try again later."
+      }
     },
     "REGISTER": {
       "TITLE": "Register",
@@ -19,7 +24,15 @@
       "REGISTER_BUTTON": "Register",
       "ALREADY_HAVE_ACCOUNT": "Already have account?",
       "LOGIN_HERE": "Login here",
-      "PASSWORD_MISMATCH": "Passwords do not match."
+      "PASSWORD_MISMATCH": "Passwords do not match.",
+      "SUCCESS": {
+        "REGISTERED": "You have successfully registered!"
+      },
+      "ERRORS": {
+        "INVALID_DATA": "Invalid data. Please check your inputs.",
+        "USERNAME_TAKEN": "Username is already taken.",
+        "UNEXPECTED_ERROR": "An unexpected error occurred. Please try again later."
+      }
     },
     "LOGOUT": "Logout"
   },
@@ -74,5 +87,35 @@
     "TITLE": "Search results for \"{{query}}\"",
     "LOADING": "Loading...",
     "NO_RESULTS": "No results found."
+  },
+  "FILE_OPERATIONS": {
+    "DELETE_SUCCESS": "Successfully deleted '{{name}}'!",
+    "DELETE_ERROR": "Failed to delete '{{name}}'!",
+    "RENAME_SUCCESS": "Successfully renamed from '{{from}}' to '{{to}}'",
+    "RENAME_ERROR": "Failed to rename '{{name}}'!",
+    "MOVE_SUCCESS": "Successfully moved from '{{from}}' to '{{to}}'",
+    "MOVE_ERROR": "Failed to move '{{name}}'!",
+    "SERVER_ERROR": "Server error, please try again later"
+  },
+  "HOME": {
+    "ERRORS": {
+      "INVALID_PATH": "Please write valid path that exist!",
+      "UNEXPECTED_ERROR": "Something went wrong, please try again later!"
+    }
+  },
+  "NOTIFICATIONS": {
+    "SEARCH_EMPTY": "Please enter something",
+    "FOLDER_CREATED": "Folder '{{name}}' created successfully!",
+    "FOLDER_INVALID_FORMAT": "Please name folder in valid format",
+    "FOLDER_EXISTS": "Folder with name '{{name}}' already exists!",
+    "SERVER_ERROR": "Server error, please try again later",
+    "UPLOAD_FAILED": "Failed to upload files",
+    "FILES_UPLOADED": "Files uploaded successfully!",
+    "FILE_EXISTS": "File with such name already exists",
+    "QUOTA_EXCEEDED": "Upload failed: you have exceeded your 500 MB storage quota.",
+    "FILE_TOO_LARGE": "Failed to upload files. This usually happens when a file exceeds the maximum allowed size (500 MB).",
+    "FOLDERS_UPLOADED": "Folders uploaded successfully!",
+    "FOLDER_UPLOAD_FAILED": "Failed to upload folder. This usually happens when a folder exceeds the maximum allowed size (500 MB)."
   }
+
 }

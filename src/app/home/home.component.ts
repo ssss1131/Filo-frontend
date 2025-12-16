@@ -6,7 +6,7 @@ import {Resource} from '../core/models/resource';
 import {FileItemComponent} from '../file-item/file-item.component';
 import {HttpErrorResponse} from '@angular/common/http';
 import {NotificationService} from '../core/services/notification.service';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-home',
@@ -25,7 +25,8 @@ export class HomeComponent implements OnInit {
   constructor(
     private resourceService: ResourceService,
     private notifyService: NotificationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private translate: TranslateService
   ) {
   }
 
@@ -46,10 +47,10 @@ export class HomeComponent implements OnInit {
       error: (err: HttpErrorResponse) =>{
           switch (err.status){
             case 400:
-              this.notifyService.error("Please write valid path that exist!");
+              this.notifyService.error(this.translate.instant('HOME.ERRORS.INVALID_PATH'));
               break;
             default:
-              this.notifyService.error("Something went wrong, please try again later!");
+              this.notifyService.error(this.translate.instant('HOME.ERRORS.UNEXPECTED_ERROR'));
               break;
           }
       }

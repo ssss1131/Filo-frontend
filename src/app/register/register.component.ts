@@ -6,7 +6,7 @@ import {passwordMatchValidator} from '../core/validators/password-match.validato
 import {ValidationErrorsComponent} from '../validation-errors/validation-errors.component';
 import {NotificationService} from '../core/services/notification.service';
 import {UserService} from '../core/services/user.service';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 import {LanguageService} from '../core/services/language.service';
 
 @Component({
@@ -31,7 +31,8 @@ export class RegisterComponent {
     private authService: UserService,
     private router: Router,
     private notifyService: NotificationService,
-    public languageService: LanguageService
+    public languageService: LanguageService,
+    private translate: TranslateService
   ) {
     this.registerForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(30)]],
@@ -45,7 +46,7 @@ export class RegisterComponent {
     if (this.registerForm.valid) {
       this.authService.register(this.registerForm.value).subscribe({
         next: () => {
-          this.notifyService.success("You have successfully registered!")
+          this.notifyService.success(this.translate.instant('AUTH.REGISTER.SUCCESS.REGISTERED'))
           this.authService.login({
             username: this.registerForm.value['username'],
             password: this.registerForm.value['password']
@@ -56,11 +57,11 @@ export class RegisterComponent {
         },
         error: err => {
           if (err.status === 400) {
-            this.notifyService.error('Invalid data. Please check your inputs.');
+            this.notifyService.error(this.translate.instant('AUTH.REGISTER.ERRORS.INVALID_DATA'));
           } else if (err.status === 409) {
-            this.notifyService.error('Username is already taken.');
+            this.notifyService.error(this.translate.instant('AUTH.REGISTER.ERRORS.USERNAME_TAKEN'));
           } else {
-            this.notifyService.error('An unexpected error occurred. Please try again later.');
+            this.notifyService.error(this.translate.instant('AUTH.REGISTER.ERRORS.UNEXPECTED_ERROR'));
           }
         }
       });

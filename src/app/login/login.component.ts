@@ -4,7 +4,7 @@ import {Router, RouterLink} from '@angular/router';
 import {CommonModule} from '@angular/common';
 import {ValidationErrorsComponent} from '../validation-errors/validation-errors.component';
 import {UserService} from '../core/services/user.service';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 import {LanguageService} from '../core/services/language.service';
 
 @Component({
@@ -27,7 +27,8 @@ export class LoginComponent {
     private fb: FormBuilder,
     private authService: UserService,
     private router: Router,
-    public languageService: LanguageService
+    public languageService: LanguageService,
+    private translate: TranslateService
   ) {
     this.loginForm = this.fb.group({
       username: ['', [Validators.required]],
@@ -44,11 +45,11 @@ export class LoginComponent {
         },
         error: (err) => {
           if (err.status === 400) {
-            this.errorMessage = 'Invalid data. Please check your inputs.';
+            this.errorMessage = this.translate.instant('AUTH.LOGIN.ERRORS.INVALID_DATA');
           } else if (err.status === 401) {
-            this.errorMessage = 'Invalid credentials. Please try again.';
+            this.errorMessage = this.translate.instant('AUTH.LOGIN.ERRORS.INVALID_CREDENTIALS');
           } else {
-              this.errorMessage = 'An unexpected error occurred. Please try again later.';
+              this.errorMessage = this.translate.instant('AUTH.LOGIN.ERRORS.UNEXPECTED_ERROR');
           }
         }
       });

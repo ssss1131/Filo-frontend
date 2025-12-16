@@ -13,7 +13,7 @@ import {FOLDER_DELIMITER} from '../shared/constants/api-constants';
 import {FileSizePipe} from '../shared/pipes/file-size.pipe';
 import {HttpErrorResponse} from '@angular/common/http';
 import {NotificationService} from '../core/services/notification.service';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-file-item',
@@ -44,7 +44,8 @@ export class FileItemComponent {
   constructor(private router: Router,
               private resourceService: ResourceService,
               private directoryService: DirectoryService,
-              private notifyService: NotificationService) {
+              private notifyService: NotificationService,
+              private translate: TranslateService) {
     this.isMobile = /Mobi|Android/i.test(navigator.userAgent);
   }
 
@@ -104,14 +105,14 @@ export class FileItemComponent {
     console.log('Delete file:', this.file);
     this.closeFileActions();
     this.resourceService.deleteResource(this.file.path).subscribe({
-      next: () => this.notifyService.success("Successfully deleted '" + this.file.name + "'!"),
+      next: () => this.notifyService.success(this.translate.instant('FILE_OPERATIONS.DELETE_SUCCESS', {name: this.file.name})),
       error: (err: HttpErrorResponse) => {
       switch (err.status) {
         case 500:
-          this.notifyService.error("Server error, please try again later");
+          this.notifyService.error(this.translate.instant('FILE_OPERATIONS.SERVER_ERROR'));
           break;
         default:
-          this.notifyService.error("Failed to delete '" + this.file.name + "':(");
+          this.notifyService.error(this.translate.instant('FILE_OPERATIONS.DELETE_ERROR', {name: this.file.name}));
       }
     }}
     );
@@ -127,14 +128,14 @@ export class FileItemComponent {
     let newNameWithExtension = dotIndex !== -1 ? to + this.file.name.substring(dotIndex) : to;
     let newPath = this.file.path.replace(this.file.name, newNameWithExtension);
     this.resourceService.move(this.file.path, newPath).subscribe({
-      next: () => this.notifyService.info("Successfully renamed from '/" + this.file.name + "' to '/" + to +"'"),
+      next: () => this.notifyService.info(this.translate.instant('FILE_OPERATIONS.RENAME_SUCCESS', {from: this.file.name, to: to})),
       error: (err: HttpErrorResponse) => {
         switch (err.status) {
           case 500:
-            this.notifyService.error("Server error, please try again later");
+            this.notifyService.error(this.translate.instant('FILE_OPERATIONS.SERVER_ERROR'));
             break;
           default:
-            this.notifyService.error("Failed to rename '" + this.file.name + "':(");
+            this.notifyService.error(this.translate.instant('FILE_OPERATIONS.RENAME_ERROR', {name: this.file.name}));
         }
     }});
     this.closeModal();
@@ -149,14 +150,14 @@ export class FileItemComponent {
     this.closeModal();
     this.resourceService.move(this.file.path, this.selectedFolderPath + (this.file.type == "FOLDER" ? this.file.name + FOLDER_DELIMITER : this.file.name))
       .subscribe({
-        next: () => this.notifyService.info("Successfully moved from '/" + this.file.path + "' to '/" + this.selectedFolderPath + "'"),
+        next: () => this.notifyService.info(this.translate.instant('FILE_OPERATIONS.MOVE_SUCCESS', {from: this.file.path, to: this.selectedFolderPath})),
         error: (err: HttpErrorResponse) => {
           switch (err.status) {
             case 500:
-              this.notifyService.error("Server error, please try again later");
+              this.notifyService.error(this.translate.instant('FILE_OPERATIONS.SERVER_ERROR'));
               break;
             default:
-              this.notifyService.error("Failed to move '" + this.file.name + "':(");
+              this.notifyService.error(this.translate.instant('FILE_OPERATIONS.MOVE_ERROR', {name: this.file.name}));
           }
       }
         });

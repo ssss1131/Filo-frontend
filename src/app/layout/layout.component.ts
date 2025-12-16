@@ -14,7 +14,7 @@ import {UserService} from '../core/services/user.service';
 import {UserQuota} from '../core/models/user-quota';
 import {map} from 'rxjs/operators';
 import {FileSizePipe} from '../shared/pipes/file-size.pipe';
-import {TranslateModule} from '@ngx-translate/core';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 import {LanguageService} from '../core/services/language.service';
 
 @Component({
@@ -43,7 +43,8 @@ export class LayoutComponent {
     private resourceService: ResourceService,
     private directoryService: DirectoryService,
     private notifyService: NotificationService,
-    public languageService: LanguageService
+    public languageService: LanguageService,
+    private translate: TranslateService
   ) {
     this.userService.loadQuota();
     this.user$ = this.userService.user$;
@@ -74,8 +75,8 @@ export class LayoutComponent {
   search() {
     if (this.searchQuery.trim()) {
       this.router.navigate(["/search"], {queryParams: {query: this.searchQuery}});
-    }else {
-      this.notifyService.info("Please enter something");
+    } else {
+      this.notifyService.info(this.translate.instant('NOTIFICATIONS.SEARCH_EMPTY'));
     }
   }
 
@@ -101,20 +102,20 @@ export class LayoutComponent {
   handleCreateFolder(name: string) {
     if (name.trim()) {
       this.directoryService.createFolder(this.path, name).subscribe({
-        next: () => this.notifyService.success("Folder '" + name + "' created successfully!"),
+        next: () => this.notifyService.success(this.translate.instant('NOTIFICATIONS.FOLDER_CREATED', {name: name})),
         error: (err: HttpErrorResponse) => {
           switch (err.status) {
             case 400:
-              this.notifyService.error("Please name folder in valid format");
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_INVALID_FORMAT'));
               break;
             case 409:
-              this.notifyService.error("Folder with name '" + name + "' already exists!");
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_EXISTS', {name: name}));
               break;
             case 500:
-              this.notifyService.error("Server error, please try again later");
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.SERVER_ERROR'));
               break;
             default:
-              this.notifyService.error("Failed to upload files");
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.UPLOAD_FAILED'));
           }
         }
       });
@@ -129,23 +130,20 @@ export class LayoutComponent {
 
     this.resourceService.uploadFilesToServer(Array.from(files), this.path)
       .subscribe({
-        next: () => this.notifyService.success("Files uploaded successfully!"),
+        next: () => this.notifyService.success(this.translate.instant('NOTIFICATIONS.FILES_UPLOADED')),
         error: (err: HttpErrorResponse) => {
           switch (err.status) {
             case 409:
-              this.notifyService.error("File with such name already exists");
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FILE_EXISTS'));
               break;
             case 413:
-              this.notifyService.error("Upload failed: you have exceeded your 500 MB storage quota.");
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.QUOTA_EXCEEDED'));
               break;
             case 500:
-              this.notifyService.error("Server error, please try again later");
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.SERVER_ERROR'));
               break;
             default:
-              this.notifyService.error("" +
-                "Failed to upload files " +
-                "This usually happens when a file exceeds the maximum allowed size (500 MB)."
-              );
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FILE_TOO_LARGE'));
           }
         }
       });
@@ -156,23 +154,20 @@ export class LayoutComponent {
     const input = event.target as HTMLInputElement;
     if (input.files?.length) {
       this.resourceService.uploadFilesToServer(Array.from(input.files), this.path).subscribe({
-        next: () => this.notifyService.success("Folders uploaded successfully!"),
+        next: () => this.notifyService.success(this.translate.instant('NOTIFICATIONS.FOLDERS_UPLOADED')),
         error: (err: HttpErrorResponse) => {
           switch (err.status) {
             case 409:
-              this.notifyService.error("Folder with such name already exists");
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_EXISTS'));
               break;
             case 413:
-              this.notifyService.info("Upload failed: you have exceeded your 500 MB storage quota.");
+              this.notifyService.info(this.translate.instant('NOTIFICATIONS.QUOTA_EXCEEDED'));
               break;
             case 500:
-              this.notifyService.error("Server error, please try again later");
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.SERVER_ERROR'));
               break;
             default:
-              this.notifyService.error("" +
-                "Failed to upload folder " +
-                "This usually happens when a folder exceeds the maximum allowed size (500 MB)."
-              );
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_UPLOAD_FAILED'));
           }
         }
       });
