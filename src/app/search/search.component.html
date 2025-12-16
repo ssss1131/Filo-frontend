@@ -1,27 +1,28 @@
-<div class="search-page">
-  <section class="card">
+<div class="search-shell">
+  <section class="panel hero">
     <div>
+      <p class="eyebrow">{{ 'SEARCH.RESULTS_TITLE' | translate }}</p>
       <h2>{{ 'SEARCH.HEADER' | translate }}</h2>
-      <p>{{ 'SEARCH.SUBTITLE' | translate }}</p>
+      <p class="subtitle">{{ 'SEARCH.SUBTITLE' | translate }}</p>
     </div>
 
     <form class="search-form" [formGroup]="searchForm" (ngSubmit)="onSubmit()">
-      <label>
-        <span>{{ 'SEARCH.NAME_LABEL' | translate }}</span>
+      <div class="field">
+        <label>{{ 'SEARCH.NAME_LABEL' | translate }}</label>
         <input
           type="text"
           formControlName="query"
           [placeholder]="'SEARCH.NAME_PLACEHOLDER' | translate"
         >
-      </label>
-      <label>
-        <span>{{ 'SEARCH.FOLDER_LABEL' | translate }}</span>
+      </div>
+      <div class="field">
+        <label>{{ 'SEARCH.FOLDER_LABEL' | translate }}</label>
         <input
           type="text"
           formControlName="folder"
           [placeholder]="'SEARCH.FOLDER_PLACEHOLDER' | translate"
         >
-      </label>
+      </div>
       <div class="actions">
         <button type="submit" class="btn primary" [disabled]="isSearchDisabled">
           {{ 'SEARCH.BUTTON' | translate }}
@@ -30,36 +31,31 @@
           {{ 'SEARCH.CLEAR' | translate }}
         </button>
       </div>
+      <p class="hint">{{ 'SEARCH.LIMIT_NOTE' | translate }}</p>
     </form>
   </section>
 
-  <section class="card">
+  <section class="panel">
     <div class="results-head">
       <div>
         <p class="eyebrow">{{ 'SEARCH.RESULTS_TITLE' | translate }}</p>
         <h3>{{ 'SEARCH.RESULTS_SUBTITLE' | translate }}</h3>
-        <p class="limit-note">{{ 'SEARCH.LIMIT_NOTE' | translate }}</p>
       </div>
       <div class="summary" *ngIf="hasActiveFilters">
-        {{ 'SEARCH.RESULT_SUMMARY' | translate: {name: displayName, folder: displayFolder} }}
+        <span class="pill">{{ 'SEARCH.NAME_LABEL' | translate }}: {{ displayName }}</span>
+        <span class="pill">{{ 'SEARCH.FOLDER_LABEL' | translate }}: {{ displayFolder }}</span>
       </div>
     </div>
 
-    <div *ngIf="results$ | async as results; else loading">
-      <div *ngIf="results.length; else emptyState" class="grid">
+    <ng-container *ngIf="results$ | async as results">
+      <div *ngIf="results.length; else fallback" class="grid">
         <app-file-item *ngFor="let f of results" [file]="f"></app-file-item>
       </div>
-    </div>
+    </ng-container>
   </section>
 </div>
 
-<ng-template #loading>
-  <div class="empty">
-    {{ 'SEARCH.LOADING' | translate }}
-  </div>
-</ng-template>
-
-<ng-template #emptyState>
+<ng-template #fallback>
   <div class="empty" *ngIf="hasActiveFilters; else prompt">
     {{ 'SEARCH.NO_RESULTS' | translate }}
   </div>

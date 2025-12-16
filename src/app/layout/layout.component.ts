@@ -29,7 +29,6 @@ export class LayoutComponent {
   isCreateFolderOpen = false;
   searchQuery: string = '';
   searchFolder: string = '';
-  isFolderFilterOpen = false;
   user$: Observable<User | null>;
   quota$: Observable<UserQuota | null>;
   storageUsedPercent$: Observable<number>;
@@ -85,10 +84,6 @@ export class LayoutComponent {
     } else {
       this.notifyService.info(this.translate.instant('NOTIFICATIONS.SEARCH_EMPTY'));
     }
-  }
-
-  toggleFolderFilter() {
-    this.isFolderFilterOpen = !this.isFolderFilterOpen;
   }
 
   clickCreateFolder() {
