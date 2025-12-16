@@ -38,6 +38,8 @@
   },
   "NAV": {
     "SEARCH_PLACEHOLDER": "Ищите по имени или папке",
+    "FOLDER_PLACEHOLDER": "Путь к папке (необязательно)",
+    "FILTER_FOLDER": "Папка",
     "NEW": "Создать",
     "NEW_FOLDER": "Новая папка",
     "FILE_UPLOAD": "Загрузить файл",
@@ -88,6 +90,7 @@
     "SUBTITLE": "Ищите по имени файла, по пути папки или комбинируйте оба фильтра для точного результата.",
     "RESULTS_TITLE": "Результаты",
     "RESULTS_SUBTITLE": "Подходящие файлы и папки",
+    "LIMIT_NOTE": "Показываем до 4 совпадений, чтобы поиск оставался быстрым.",
     "RESULT_SUMMARY": "Имя: {{name}} • Папка: {{folder}}",
     "NAME_LABEL": "Имя",
     "NAME_PLACEHOLDER": "например, design.png",

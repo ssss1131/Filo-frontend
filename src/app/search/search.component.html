@@ -1,29 +1,27 @@
 <div class="search-page">
-  <section class="search-card">
-    <div class="search-headline">
+  <section class="card">
+    <div>
       <h2>{{ 'SEARCH.HEADER' | translate }}</h2>
       <p>{{ 'SEARCH.SUBTITLE' | translate }}</p>
     </div>
 
     <form class="search-form" [formGroup]="searchForm" (ngSubmit)="onSubmit()">
-      <div class="field-group">
-        <label class="field">
-          <span>{{ 'SEARCH.NAME_LABEL' | translate }}</span>
-          <input
-            type="text"
-            formControlName="query"
-            [placeholder]="'SEARCH.NAME_PLACEHOLDER' | translate"
-          >
-        </label>
-        <label class="field">
-          <span>{{ 'SEARCH.FOLDER_LABEL' | translate }}</span>
-          <input
-            type="text"
-            formControlName="folder"
-            [placeholder]="'SEARCH.FOLDER_PLACEHOLDER' | translate"
-          >
-        </label>
-      </div>
+      <label>
+        <span>{{ 'SEARCH.NAME_LABEL' | translate }}</span>
+        <input
+          type="text"
+          formControlName="query"
+          [placeholder]="'SEARCH.NAME_PLACEHOLDER' | translate"
+        >
+      </label>
+      <label>
+        <span>{{ 'SEARCH.FOLDER_LABEL' | translate }}</span>
+        <input
+          type="text"
+          formControlName="folder"
+          [placeholder]="'SEARCH.FOLDER_PLACEHOLDER' | translate"
+        >
+      </label>
       <div class="actions">
         <button type="submit" class="btn primary" [disabled]="isSearchDisabled">
           {{ 'SEARCH.BUTTON' | translate }}
@@ -35,18 +33,19 @@
     </form>
   </section>
 
-  <section class="results-card">
-    <div class="results-header">
+  <section class="card">
+    <div class="results-head">
       <div>
         <p class="eyebrow">{{ 'SEARCH.RESULTS_TITLE' | translate }}</p>
         <h3>{{ 'SEARCH.RESULTS_SUBTITLE' | translate }}</h3>
+        <p class="limit-note">{{ 'SEARCH.LIMIT_NOTE' | translate }}</p>
       </div>
-      <div class="pill" *ngIf="hasActiveFilters">
+      <div class="summary" *ngIf="hasActiveFilters">
         {{ 'SEARCH.RESULT_SUMMARY' | translate: {name: displayName, folder: displayFolder} }}
       </div>
     </div>
 
-    <div class="result-body" *ngIf="results$ | async as results; else loading">
+    <div *ngIf="results$ | async as results; else loading">
       <div *ngIf="results.length; else emptyState" class="grid">
         <app-file-item *ngFor="let f of results" [file]="f"></app-file-item>
       </div>
@@ -55,7 +54,7 @@
 </div>
 
 <ng-template #loading>
-  <div class="empty muted">
+  <div class="empty">
     {{ 'SEARCH.LOADING' | translate }}
   </div>
 </ng-template>
@@ -67,7 +66,7 @@
 </ng-template>
 
 <ng-template #prompt>
-  <div class="empty muted">
+  <div class="empty">
     {{ 'SEARCH.START_PROMPT' | translate }}
   </div>
 </ng-template>

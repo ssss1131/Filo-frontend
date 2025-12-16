@@ -38,6 +38,8 @@
   },
   "NAV": {
     "SEARCH_PLACEHOLDER": "Search by name or folder",
+    "FOLDER_PLACEHOLDER": "Folder path (optional)",
+    "FILTER_FOLDER": "Folder",
     "NEW": "New",
     "NEW_FOLDER": "New Folder",
     "FILE_UPLOAD": "File Upload",
@@ -88,6 +90,7 @@
     "SUBTITLE": "Search by filename, by folder path, or combine both for precise results.",
     "RESULTS_TITLE": "Results",
     "RESULTS_SUBTITLE": "Matching files and folders",
+    "LIMIT_NOTE": "Showing up to 4 matches to keep things quick.",
     "RESULT_SUMMARY": "Name: {{name}} • Folder: {{folder}}",
     "NAME_LABEL": "Name",
     "NAME_PLACEHOLDER": "e.g. design.png",

@@ -26,6 +26,7 @@ import {Resource} from '../core/models/resource';
 })
 export class SearchComponent implements OnInit {
   private fb = inject(FormBuilder);
+  private readonly resultLimit = 4;
 
   searchForm = this.fb.group({
     query: [''],
@@ -57,7 +58,9 @@ export class SearchComponent implements OnInit {
         if (!query && !folder) {
           return of([]);
         }
-        return this.resourceService.search(query, folder);
+        return this.resourceService.search(query, folder, this.resultLimit).pipe(
+          map(results => results.slice(0, this.resultLimit))
+        );
       })
     );
   }

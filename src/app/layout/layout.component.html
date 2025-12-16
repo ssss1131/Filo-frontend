@@ -6,14 +6,30 @@
     </div>
     <div class="header-actions">
 
-      <div class="middle-section">
-        <input
-          type="text"
-          [(ngModel)]="searchQuery"
-          (keyup.enter)="search()"
-          [placeholder]="'NAV.SEARCH_PLACEHOLDER' | translate"
-          class="search-bar">
-      </div>
+      <form class="middle-section" (ngSubmit)="search()">
+        <div class="search-container">
+          <input
+            type="text"
+            name="searchQuery"
+            [(ngModel)]="searchQuery"
+            [placeholder]="'NAV.SEARCH_PLACEHOLDER' | translate"
+            class="search-bar">
+          <div class="folder-filter" [class.open]="isFolderFilterOpen">
+            <button type="button" class="filter-toggle" (click)="toggleFolderFilter()">
+              {{ 'NAV.FILTER_FOLDER' | translate }}
+            </button>
+            <input
+              *ngIf="isFolderFilterOpen"
+              type="text"
+              name="searchFolder"
+              [(ngModel)]="searchFolder"
+              [placeholder]="'NAV.FOLDER_PLACEHOLDER' | translate">
+          </div>
+        </div>
+        <button type="submit" class="search-submit">
+          <i class="fa-solid fa-search"></i>
+        </button>
+      </form>
 
       <div class="right-section" *ngIf="user$ | async as user">
         <div class="language-switcher">

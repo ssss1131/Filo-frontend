@@ -93,17 +93,21 @@ export class ResourceService {
       finalize(() => this.notifyRefreshNeeded()));
   }
 
-  search(query?: string, folder?: string): Observable<Resource[]> {
-      let param = new HttpParams();
+  search(query?: string, folder?: string, limit?: number): Observable<Resource[]> {
+    let param = new HttpParams();
 
-      if (query?.trim()) {
-        param = param.set("query", query.trim());
-      }
+    if (query?.trim()) {
+      param = param.set("query", query.trim());
+    }
 
-      if (folder?.trim()) {
-        param = param.set("folder", folder.trim());
-      }
+    if (folder?.trim()) {
+      param = param.set("folder", folder.trim());
+    }
 
-      return this.http.get<Resource[]>(this.apiUrl + "/search", {params:param});
+    if (limit) {
+      param = param.set('limit', limit.toString());
+    }
+
+    return this.http.get<Resource[]>(this.apiUrl + "/search", {params:param});
   }
 }

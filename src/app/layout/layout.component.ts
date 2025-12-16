@@ -28,6 +28,8 @@ export class LayoutComponent {
   isNewMenuOpen = false;
   isCreateFolderOpen = false;
   searchQuery: string = '';
+  searchFolder: string = '';
+  isFolderFilterOpen = false;
   user$: Observable<User | null>;
   quota$: Observable<UserQuota | null>;
   storageUsedPercent$: Observable<number>;
@@ -61,6 +63,8 @@ export class LayoutComponent {
 
     this.route.queryParams.subscribe(params => {
       this.path = params['path'] || '';
+      this.searchQuery = params['query'] || '';
+      this.searchFolder = params['folder'] || '';
     });
   }
 
@@ -73,11 +77,18 @@ export class LayoutComponent {
   }
 
   search() {
-    if (this.searchQuery.trim()) {
-      this.router.navigate(["/search"], {queryParams: {query: this.searchQuery}});
+    const query = this.searchQuery.trim();
+    const folder = this.searchFolder.trim();
+
+    if (query || folder) {
+      this.router.navigate(["/search"], {queryParams: {query: query || null, folder: folder || null}});
     } else {
       this.notifyService.info(this.translate.instant('NOTIFICATIONS.SEARCH_EMPTY'));
     }
+  }
+
+  toggleFolderFilter() {
+    this.isFolderFilterOpen = !this.isFolderFilterOpen;
   }
 
   clickCreateFolder() {
