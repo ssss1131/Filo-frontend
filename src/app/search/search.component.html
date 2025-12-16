@@ -1,0 +1,73 @@
+<div class="search-page">
+  <section class="search-card">
+    <div class="search-headline">
+      <h2>{{ 'SEARCH.HEADER' | translate }}</h2>
+      <p>{{ 'SEARCH.SUBTITLE' | translate }}</p>
+    </div>
+
+    <form class="search-form" [formGroup]="searchForm" (ngSubmit)="onSubmit()">
+      <div class="field-group">
+        <label class="field">
+          <span>{{ 'SEARCH.NAME_LABEL' | translate }}</span>
+          <input
+            type="text"
+            formControlName="query"
+            [placeholder]="'SEARCH.NAME_PLACEHOLDER' | translate"
+          >
+        </label>
+        <label class="field">
+          <span>{{ 'SEARCH.FOLDER_LABEL' | translate }}</span>
+          <input
+            type="text"
+            formControlName="folder"
+            [placeholder]="'SEARCH.FOLDER_PLACEHOLDER' | translate"
+          >
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn primary" [disabled]="isSearchDisabled">
+          {{ 'SEARCH.BUTTON' | translate }}
+        </button>
+        <button type="button" class="btn ghost" (click)="resetFilters()" [disabled]="!hasActiveFilters">
+          {{ 'SEARCH.CLEAR' | translate }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="results-card">
+    <div class="results-header">
+      <div>
+        <p class="eyebrow">{{ 'SEARCH.RESULTS_TITLE' | translate }}</p>
+        <h3>{{ 'SEARCH.RESULTS_SUBTITLE' | translate }}</h3>
+      </div>
+      <div class="pill" *ngIf="hasActiveFilters">
+        {{ 'SEARCH.RESULT_SUMMARY' | translate: {name: displayName, folder: displayFolder} }}
+      </div>
+    </div>
+
+    <div class="result-body" *ngIf="results$ | async as results; else loading">
+      <div *ngIf="results.length; else emptyState" class="grid">
+        <app-file-item *ngFor="let f of results" [file]="f"></app-file-item>
+      </div>
+    </div>
+  </section>
+</div>
+
+<ng-template #loading>
+  <div class="empty muted">
+    {{ 'SEARCH.LOADING' | translate }}
+  </div>
+</ng-template>
+
+<ng-template #emptyState>
+  <div class="empty" *ngIf="hasActiveFilters; else prompt">
+    {{ 'SEARCH.NO_RESULTS' | translate }}
+  </div>
+</ng-template>
+
+<ng-template #prompt>
+  <div class="empty muted">
+    {{ 'SEARCH.START_PROMPT' | translate }}
+  </div>
+</ng-template>

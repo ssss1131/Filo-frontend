@@ -37,7 +37,7 @@
     "LOGOUT": "Выйти"
   },
   "NAV": {
-    "SEARCH_PLACEHOLDER": "Поиск файлов",
+    "SEARCH_PLACEHOLDER": "Ищите по имени или папке",
     "NEW": "Создать",
     "NEW_FOLDER": "Новая папка",
     "FILE_UPLOAD": "Загрузить файл",
@@ -84,7 +84,18 @@
     "GO_HOME": "На главную"
   },
   "SEARCH": {
-    "TITLE": "Результаты поиска для \"{{query}}\"",
+    "HEADER": "Найдите нужное в хранилище",
+    "SUBTITLE": "Ищите по имени файла, по пути папки или комбинируйте оба фильтра для точного результата.",
+    "RESULTS_TITLE": "Результаты",
+    "RESULTS_SUBTITLE": "Подходящие файлы и папки",
+    "RESULT_SUMMARY": "Имя: {{name}} • Папка: {{folder}}",
+    "NAME_LABEL": "Имя",
+    "NAME_PLACEHOLDER": "например, design.png",
+    "FOLDER_LABEL": "Папка",
+    "FOLDER_PLACEHOLDER": "например, /projects/2024",
+    "BUTTON": "Искать",
+    "CLEAR": "Сбросить фильтры",
+    "START_PROMPT": "Начните с ввода имени, пути папки или их сочетания.",
     "LOADING": "Загрузка...",
     "NO_RESULTS": "Результатов не найдено."
   },
