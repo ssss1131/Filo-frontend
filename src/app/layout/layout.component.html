@@ -7,12 +7,25 @@
     <div class="header-actions">
 
       <div class="middle-section">
-        <input
-          type="text"
-          [(ngModel)]="searchQuery"
-          (keyup.enter)="search()"
-          [placeholder]="'NAV.SEARCH_PLACEHOLDER' | translate"
-          class="search-bar">
+        <div class="search-container">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            (keyup.enter)="search()"
+            [placeholder]="'NAV.SEARCH_PLACEHOLDER' | translate"
+            class="search-input search-input-name">
+          <div class="search-divider"></div>
+          <input
+            type="text"
+            [(ngModel)]="folderQuery"
+            (keyup.enter)="search()"
+            [placeholder]="'NAV.SEARCH_FOLDER_PLACEHOLDER' | translate"
+            class="search-input search-input-folder">
+          <button class="search-button" (click)="search()">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </div>
 
       <div class="right-section" *ngIf="user$ | async as user">

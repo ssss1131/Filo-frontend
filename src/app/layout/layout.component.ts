@@ -28,6 +28,7 @@ export class LayoutComponent {
   isNewMenuOpen = false;
   isCreateFolderOpen = false;
   searchQuery: string = '';
+  folderQuery: string = '';
   user$: Observable<User | null>;
   quota$: Observable<UserQuota | null>;
   storageUsedPercent$: Observable<number>;
@@ -73,8 +74,14 @@ export class LayoutComponent {
   }
 
   search() {
-    if (this.searchQuery.trim()) {
-      this.router.navigate(["/search"], {queryParams: {query: this.searchQuery}});
+    const query = this.searchQuery.trim();
+    const folder = this.folderQuery.trim();
+
+    if (query || folder) {
+      const queryParams: any = {};
+      if (query) queryParams.query = query;
+      if (folder) queryParams.folder = folder;
+      this.router.navigate(["/search"], {queryParams});
     } else {
       this.notifyService.info(this.translate.instant('NOTIFICATIONS.SEARCH_EMPTY'));
     }
@@ -106,7 +113,7 @@ export class LayoutComponent {
         error: (err: HttpErrorResponse) => {
           switch (err.status) {
             case 400:
-              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_INVALID_FORMAT'));
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_NAME_INVALID'));
               break;
             case 409:
               this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_EXISTS', {name: name}));
@@ -158,7 +165,7 @@ export class LayoutComponent {
         error: (err: HttpErrorResponse) => {
           switch (err.status) {
             case 409:
-              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_EXISTS'));
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_EXISTS_UPLOAD'));
               break;
             case 413:
               this.notifyService.info(this.translate.instant('NOTIFICATIONS.QUOTA_EXCEEDED'));
@@ -167,7 +174,7 @@ export class LayoutComponent {
               this.notifyService.error(this.translate.instant('NOTIFICATIONS.SERVER_ERROR'));
               break;
             default:
-              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_UPLOAD_FAILED'));
+              this.notifyService.error(this.translate.instant('NOTIFICATIONS.FOLDER_TOO_LARGE'));
           }
         }
       });

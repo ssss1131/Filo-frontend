@@ -30,6 +30,7 @@ import {TranslateModule} from '@ngx-translate/core';
 })
 export class SearchComponent implements OnInit {
   query!: string;
+  folder!: string;
   results$!: Observable<Resource[]>;
 
   constructor(
@@ -39,10 +40,17 @@ export class SearchComponent implements OnInit {
 
   ngOnInit() {
     this.results$ = this.route.queryParams.pipe(
-      map(params => params['query']?.trim() || ''),
-      filter(q => q.length > 0),
-      map(q => this.query = q),
-      switchMap(q => this.resourceService.search(q))
+      map(params => ({
+        query: params['query']?.trim() || '',
+        folder: params['folder']?.trim() || ''
+      })),
+      filter(p => p.query.length > 0 || p.folder.length > 0),
+      map(p => {
+        this.query = p.query;
+        this.folder = p.folder;
+        return p;
+      }),
+      switchMap(p => this.resourceService.search(p.query, p.folder))
     );
   }
 }

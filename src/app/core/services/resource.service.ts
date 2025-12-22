@@ -93,8 +93,14 @@ export class ResourceService {
       finalize(() => this.notifyRefreshNeeded()));
   }
 
-  search(query: string):Observable<Resource[]> {
-      const param = new HttpParams().set("query", query);
-      return this.http.get<Resource[]>(this.apiUrl + "/search", {params:param});
+  search(query: string, folder: string = ''):Observable<Resource[]> {
+      let params = new HttpParams();
+      if (query) {
+        params = params.set("query", query);
+      }
+      if (folder) {
+        params = params.set("folder", folder);
+      }
+      return this.http.get<Resource[]>(this.apiUrl + "/search", {params: params});
   }
 }

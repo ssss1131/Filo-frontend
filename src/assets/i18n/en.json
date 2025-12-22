@@ -38,6 +38,7 @@
   },
   "NAV": {
     "SEARCH_PLACEHOLDER": "Search your files",
+    "SEARCH_FOLDER_PLACEHOLDER": "Search in folder",
     "NEW": "New",
     "NEW_FOLDER": "New Folder",
     "FILE_UPLOAD": "File Upload",
@@ -106,7 +107,7 @@
   "NOTIFICATIONS": {
     "SEARCH_EMPTY": "Please enter something",
     "FOLDER_CREATED": "Folder '{{name}}' created successfully!",
-    "FOLDER_INVALID_FORMAT": "Please name folder in valid format",
+    "FOLDER_NAME_INVALID": "Please name folder in valid format",
     "FOLDER_EXISTS": "Folder with name '{{name}}' already exists!",
     "SERVER_ERROR": "Server error, please try again later",
     "UPLOAD_FAILED": "Failed to upload files",
@@ -115,7 +116,7 @@
     "QUOTA_EXCEEDED": "Upload failed: you have exceeded your 500 MB storage quota.",
     "FILE_TOO_LARGE": "Failed to upload files. This usually happens when a file exceeds the maximum allowed size (500 MB).",
     "FOLDERS_UPLOADED": "Folders uploaded successfully!",
-    "FOLDER_UPLOAD_FAILED": "Failed to upload folder. This usually happens when a folder exceeds the maximum allowed size (500 MB)."
+    "FOLDER_EXISTS_UPLOAD": "Folder with such name already exists",
+    "FOLDER_TOO_LARGE": "Failed to upload folder. This usually happens when a folder exceeds the maximum allowed size (500 MB)."
   }
-
 }
